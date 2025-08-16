@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        .modal-product-img {
+            max-height: 300px;
+            object-fit: contain;
+        }
+        .nav-icon {
+            width: 20px;
+            height: 20px;
+            margin-left: 5px;
+            vertical-align: middle;
+        }
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: red;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .cart-item-img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+        }
+        .no-cart-btn .btn-outline-primary {
+            display: none;
+        }
+        #checkoutForm {
+            display: none;
+        }
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+        }
+        .quantity-btn {
+            width: 25px;
+            height: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+        }
+        .quantity-input {
+            width: 40px;
+            text-align: center;
+            margin: 0 5px;
+        }
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .buy-now-quantity {
+            display: flex;
+            align-items: center;
+            margin-top: 20px;
+        }
+        .buy-now-quantity-label {
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        .buy-now-total {
+            font-weight: bold;
+            margin-top: 10px;
+            font-size: 1.2rem;
+            color: #dc3545;
+        }
+    </style>
+</head>
+<body class="bg-secondary">
+    <div class="container mt-4 mb-5 rounded-3 shadow bg-white">
+     
+        <!-- Navigasi -->
+        <nav class="d-md-flex p-4">
+            <div><h1>Artech</h1></div>
+            <div class="ms-auto my-auto">
+                <ul class="list-inline m-0">
+                    <li class="list-inline-item mx-md-3"><a href="#collections" class="text-decoration-none text-dark fw-bold">Produk Kami</a></li>
+                    <li class="list-inline-item mx-md-3"><a href="#tentang" class="text-decoration-none text-dark fw-bold">Tentang Kami</a></li>
+                    <li class="list-inline-item mx-md-3">
+                        <a href="#order" class="text-decoration-none text-dark fw-bold">
+                            Cara Order
+                        </a>
+                    </li>
+                    <li class="list-inline-item mx-md-3 position-relative">
+                        <a href="#" class="text-decoration-none text-dark fw-bold" data-bs-toggle="modal" data-bs-target="#cartModal">
+                            <i class="bi bi-cart3 fs-4"></i>
+                            <span class="cart-count" id="cartCount">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Banner -->
+        <div class="mb-4 text-center">
+            <img src="banner.jpg" class="img-fluid rounded" style="max-width: 85%;" alt="Banner">
+        </div>
+
+        <!-- Catalogue -->
+        <h3 class="text-center" id="collections">Our Collection</h3>
+        <div class="mx-auto text-center" style="max-width: 50%;">
+            Ini adalah layanan yang mungkin anda cari atau butuhkan dengan harga terjangkau
+        </div>
+
+        <!-- Produk -->
+        <div class="row row-cols-2 row-cols-md-3 g-4 p-4">
+            <div class="col">
+                <div class="card shadow h-100">
+                    <img src="canva1.jpg" class="card-img-top" alt="...">
+                    <div class="card-body d-flex flex-column">
+                      <h5 class="card-title">CANVA 1 BULAN</h5>
+                      <p class="card-text">Klik Detail untuk penjelasan nya.</p>
+                      <a href="#" class="btn btn-primary mt-auto btnDetail" data-bs-toggle="modal" data-bs-target="#productModal" 
+                         data-img="canva1.jpg" 
+                         data-title="CANVA 1 BULAN" 
+                         data-desc="Akun Canva Pro dengan masa aktif 1 bulan. Dapat digunakan untuk membuat desain profesional dengan fitur lengkap Canva Pro."
+                         data-price="Rp 5.000">Detail</a>
+                      <span class="text-danger fw-bold d-block text-center mt-2">Rp 5.000</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card shadow h-100">
+                    <img src="ppt.jpg" class="card-img-top" alt="...">
+                    <div class="card-body d-flex flex-column">
+                      <h5 class="card-title">JASA PEMBUATAN PPT</h5>
+                      <p class="card-text">Untuk info lebih lengkap klik Detail</p>
+                      <a href="#" class="btn btn-primary mt-auto btnDetail" data-bs-toggle="modal" data-bs-target="#productModal"
+                         data-img="ppt.jpg" 
+                         data-title="JASA PEMBUATAN PPT" 
+                         data-desc="Jasa Pembuatan PPT untuk presentasi dengan cukup anda bayar 5rb/slide ( Cover dengan 1 halaman tidak dihitung/gratis, tapi minimal beli)"
+                         data-price="Rp 5.000">Detail</a>
+                      <span class="text-danger fw-bold d-block text-center mt-2 harga">Rp 5.000</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card shadow h-100">
+                    <img src="jasa.jpg" class="card-img-top" alt="...">
+                    <div class="card-body d-flex flex-column">
+                      <h5 class="card-title">JASA JOKI TUGAS KELAS 10 DAN 11</h5>
+                      <p class="card-text">Untuk harga nya akan di diskusi kan melalui Whatsapp</p>
+                      <a href="#" class="btn btn-primary mt-auto btnDetail" data-bs-toggle="modal" data-bs-target="#productModal"
+                         data-img="jasa.jpg" 
+                         data-title="JASA JOKI TUGAS KELAS 10 DAN 11" 
+                         data-desc="Layanan joki mengerjakan tugas sekolah untuk kelas 10 dan 11. Harga disesuaikan dengan tingkat kesulitan dan jumlah tugas. Hubungi kami via WhatsApp untuk konsultasi lebih lanjut."
+                         data-price="HARGA HUBUNGI LEWAT CHAT"
+                         data-no-cart="true">Detail</a>
+                      <span class="text-danger fw-bold d-block text-center mt-2 harga"> HARGA HUBUNGI LEWAT CHAT</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card shadow h-100">
+                    <img src="chatgpt.jpg" class="card-img-top" alt="...">
+                    <div class="card-body d-flex flex-column">
+                      <h5 class="card-title">PANEL SOCIAL MEDIA</h5>
+                      <p class="card-text">Klik Detail untuk informasi tentang produk</p>
+                      <a href="#" class="btn btn-primary mt-auto btnDetail" data-bs-toggle="modal" data-bs-target="#productModal"
+                         data-img="chatgpt.jpg" 
+                         data-title="PANEL SOCIAL MEDIA" 
+                         data-desc="Akses ke GPT-4: Lebih akurat dalam memberikan jawaban. Kemampuan analisis lebih baik (misal: pemrograman, riset, penulisan kreatif."
+                         data-price="Rp 20.000">Detail</a>
+                      <span class="text-danger fw-bold d-block text-center mt-2 harga">Rp 20.000</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card shadow h-100">
+                    <img src="am1.jpg" class="card-img-top" alt="...">
+                    <div class="card-body d-flex flex-column">
+                      <h5 class="card-title">AM 1 TAHUN</h5>
+                      <p class="card-text">sesuai stok yang tersedia sharing atau per pcs</p>
+                      <a href="#" class="btn btn-primary mt-auto btnDetail" data-bs-toggle="modal" data-bs-target="#productModal"
+                         data-img="am1.jpg" 
+                         data-title="AM 1 TAHUN" 
+                         data-desc="Akun AM (Amazon Music) dengan masa aktif 1 tahun. Bisa digunakan untuk streaming musik tanpa iklan dengan kualitas tinggi."
+                         data-price="Rp 15.000">Detail</a>
+                      <span class="text-danger fw-bold d-block text-center mt-2 harga">Rp 15.000</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card shadow h-100">
+                    <img src="panel.jpg" class="card-img-top" alt="...">
+                    <div class="card-body d-flex flex-column">
+                      <h5 class="card-title">PANEL PTERODACTYL</h5>
+                      <p class="card-text">Klik untuk Penjelasan Produk</p>
+                      <a href="#" class="btn btn-primary mt-auto btnDetail" data-bs-toggle="modal" data-bs-target="#productModal"
+                         data-img="panel.jpg" 
+                         data-title="PANEL SOCIAL MEDIA" 
+                         data-desc="Panel Pterodactyl adalah panel manajemen server game/open-source yang dirancang khusus untuk game server, Aplikasi, dan bot WA" 
+                         data-price="Rp 2.000">Detail</a>
+                      <span class="text-danger fw-bold d-block text-center mt-2 harga">Rp 2.000</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Produk -->
+        <div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="productModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="productModalLabel">Detail Produk</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <img id="modalProductImg" src="" class="img-fluid rounded modal-product-img" alt="Produk">
+                            </div>
+                            <div class="col-md-6">
+                                <h3 id="modalProductTitle"></h3>
+                                <p id="modalProductDesc" class="mt-3"></p>
+                                <div class="d-flex align-items-center mt-4">
+                                    <span class="text-danger fw-bold fs-4 me-3" id="modalProductPrice"></span>
+                                </div>
+                                
+                                <!-- Quantity controls for Buy Now -->
+                                <div class="buy-now-quantity">
+                                    <span class="buy-now-quantity-label">Jumlah:</span>
+                                    <button class="btn btn-sm btn-outline-secondary quantity-btn" id="decreaseBuyNow">
+                                        <i class="bi bi-dash"></i>
+                                    </button>
+                                    <input type="text" class="form-control quantity-input" id="buyNowQuantity" value="1" readonly>
+                                    <button class="btn btn-sm btn-outline-secondary quantity-btn" id="increaseBuyNow">
+                                        <i class="bi bi-plus"></i>
+                                    </button>
+                                </div>
+                                
+                                <!-- Total price for Buy Now -->
+                                <div class="buy-now-total" id="buyNowTotal">
+                                    Total: Rp 5.000
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                        <button type="button" class="btn btn-outline-primary" id="addToCartBtn">
+                            <i class="bi bi-cart-plus"></i> Tambahkan ke Keranjang
+                        </button>
+                        <button type="button" class="btn btn-primary" id="buyNowBtn">Beli Sekarang</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cart Modal -->
+        <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="cartModalLabel">Keranjang Belanja</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div id="cartItemsContainer">
+                            <p class="text-center">Keranjang Anda kosong</p>
+                        </div>
+                        <div class="d-flex justify-content-between mt-3">
+                            <h5>Total:</h5>
+                            <h5 id="cartTotal">Rp 0</h5>
+                        </div>
+                        
+                        <!-- Checkout Form -->
+                        <form id="checkoutForm">
+                            <div class="mb-3">
+                                <label for="customerName" class="form-label">Nama Lengkap</label>
+                                <input type="text" class="form-control" id="customerName" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="customerEmail" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="customerEmail" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="customerPhone" class="form-label">Nomor Handphone</label>
+                                <input type="tel" class="form-control" id="customerPhone" required>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                        <button type="button" class="btn btn-primary" id="checkoutBtn">Checkout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!---Tentang Kami-->
+        <div class="px-4 py-4 bg-secondary text-center" id="tentang">
+            <div class="mx-auto w-75 text-white">
+                <h3 class="mb-4">Tentang Kami</h3>
+                <div class="d-flex align-items-center text-start">
+                    <img src="tanda.png" class="me-3" style="width: 100px; height: auto;" alt="Logo">
+                    <p class="mb-0">
+                        Artech merupakan store yang bergerak di bidang digital seperti jual beli aplikasi
+                        premium, jasa mengerjakan tugas, jasa pembuatan ppt.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!--Cara Order--->
+        <div class="px-4 py-4 text-center" id="order">
+            <div class="mx-auto w-75">
+                <h3 class="mb-4">Cara Order</h3>
+                <div class="d-flex align-items-center justify-content-end text-start">
+                    <p class="mb-0 me-3">
+                    1. Pilih Produk yang anda ingin beli<br/>
+                    2. klik Tombol "Beli Sekarang" atau jika anda ingin beli banyak produk klik "Tambahkan ke Keranjang"<br/>
+                    3. Otomatis akan di arahkan ke pesan Whatsapp<br/>
+                    4. Di WhatsApp akan melanjutkan pembayaran<br/>
+                    5. lalu akan di arahkan untuk menggunakan produk aplikasi atau menunggu pengerjaan jasa yang sudah di beli<br/>
+                    </p>
+                    <img src="list.png" class="ms-3" style="width: 100px; height: auto;" alt="Logo">
+                </div>
+            </div>
+        </div>
+
+        <!---Copyright-->
+        <div class="text-center border-top"><a href="https://www.instagram.com/arya_adi435?igsh=MTQ0YzU3ZXRyMnhm">&copy; 2025 Artech - Store Terpercaya Dan Aman</a></div>
+    </div>
+
+    <script>
+        // Cart functionality
+        let cart = [];
+        let currentProduct = null;
+        
+        // Function to update cart count
+        function updateCartCount() {
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            document.getElementById('cartCount').textContent = totalItems;
+        }
+        
+        // Function to update cart modal
+        function updateCartModal() {
+            const cartItemsContainer = document.getElementById('cartItemsContainer');
+            const cartTotalElement = document.getElementById('cartTotal');
+            const checkoutForm = document.getElementById('checkoutForm');
+            
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p class="text-center">Keranjang Anda kosong</p>';
+                cartTotalElement.textContent = 'Rp 0';
+                checkoutForm.style.display = 'none';
+                return;
+            }
+            
+            let html = '';
+            let total = 0;
+            
+            cart.forEach(item => {
+                const priceValue = parseInt(item.price.replace(/\D/g, ''));
+                const itemTotal = priceValue * item.quantity;
+                total += itemTotal;
+                
+                html += `
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div class="d-flex align-items-center">
+                            <img src="${item.img}" class="cart-item-img me-3" alt="${item.title}">
+                            <div>
+                                <h6 class="mb-0">${item.title}</h6>
+                                <small>${item.price}</small>
+                            </div>
+                        </div>
+                        <div class="cart-item-controls">
+                            <div class="quantity-controls">
+                                <button class="btn btn-sm btn-outline-secondary quantity-btn decrease-btn" data-id="${item.id}">
+                                    <i class="bi bi-dash"></i>
+                                </button>
+                                <input type="text" class="form-control quantity-input" value="${item.quantity}" data-id="${item.id}" readonly>
+                                <button class="btn btn-sm btn-outline-secondary quantity-btn increase-btn" data-id="${item.id}">
+                                    <i class="bi bi-plus"></i>
+                                </button>
+                            </div>
+                            <div class="item-total fw-bold">
+                                Rp ${itemTotal.toLocaleString()}
+                            </div>
+                            <button class="btn btn-sm btn-outline-danger remove-item" data-id="${item.id}">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            cartItemsContainer.innerHTML = html;
+            cartTotalElement.textContent = `Rp ${total.toLocaleString()}`;
+            checkoutForm.style.display = 'block';
+            
+            // Add event listeners to remove buttons
+            document.querySelectorAll('.remove-item').forEach(button => {
+                button.addEventListener('click', function() {
+                    const itemId = this.getAttribute('data-id');
+                    cart = cart.filter(item => item.id !== itemId);
+                    updateCartModal();
+                    updateCartCount();
+                });
+            });
+            
+            // Add event listeners to quantity buttons
+            document.querySelectorAll('.increase-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const itemId = this.getAttribute('data-id');
+                    const item = cart.find(item => item.id === itemId);
+                    if (item) {
+                        item.quantity += 1;
+                        updateCartModal();
+                        updateCartCount();
+                    }
+                });
+            });
+            
+            document.querySelectorAll('.decrease-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const itemId = this.getAttribute('data-id');
+                    const item = cart.find(item => item.id === itemId);
+                    if (item && item.quantity > 1) {
+                        item.quantity -= 1;
+                        updateCartModal();
+                        updateCartCount();
+                    }
+                });
+            });
+        }
+        
+        // Function to calculate and update Buy Now total price
+        function updateBuyNowTotal() {
+            if (!currentProduct) return;
+            
+            const quantity = parseInt(document.getElementById('buyNowQuantity').value);
+            const priceValue = parseInt(currentProduct.price.replace(/\D/g, ''));
+            const total = priceValue * quantity;
+            
+            document.getElementById('buyNowTotal').textContent = `Total: Rp ${total.toLocaleString()}`;
+        }
+        
+        // Function to send WhatsApp message
+        function sendWhatsAppMessage(product, quantity = 1, isCart = false, customerData = null) {
+            let message = `Halo, saya ingin ${isCart ? 'memesan' : 'membeli'} produk berikut:\n\n`;
+            
+            if (isCart && customerData) {
+                message += `Nama: ${customerData.name}\n`;
+                message += `Email: ${customerData.email}\n`;
+                message += `No. HP: ${customerData.phone}\n\n`;
+                message += `Daftar Produk:\n`;
+                
+                let total = 0;
+                cart.forEach(item => {
+                    const priceValue = parseInt(item.price.replace(/\D/g, ''));
+                    const itemTotal = priceValue * item.quantity;
+                    total += itemTotal;
+                    message += `- ${item.title} (${item.price} x ${item.quantity}) = Rp ${itemTotal.toLocaleString()}\n`;
+                });
+                
+                message += `\nTotal: Rp ${total.toLocaleString()}\n\n`;
+            } else {
+                const priceValue = parseInt(product.price.replace(/\D/g, ''));
+                const total = priceValue * quantity;
+                
+                message += `Produk: ${product.title}\n`;
+                message += `Harga: ${product.price}\n`;
+                message += `Jumlah: ${quantity}\n`;
+                message += `Total: Rp ${total.toLocaleString()}\n\n`;
+            }
+            
+            message += `Terima kasih!`;
+            
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappNumber = '6282322178442';
+            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+            
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            const productModal = document.getElementById('productModal');
+            
+            // Product modal show event
+            productModal.addEventListener('show.bs.modal', function(event) {
+                const button = event.relatedTarget;
+                const noCart = button.getAttribute('data-no-cart') === 'true';
+                
+                // Extract product info
+                currentProduct = {
+                    id: Math.random().toString(36).substr(2, 9),
+                    img: button.getAttribute('data-img'),
+                    title: button.getAttribute('data-title'),
+                    desc: button.getAttribute('data-desc'),
+                    price: button.getAttribute('data-price'),
+                    quantity: 1
+                };
+                
+                // Update modal content
+                document.getElementById('modalProductImg').src = currentProduct.img;
+                document.getElementById('modalProductTitle').textContent = currentProduct.title;
+                document.getElementById('modalProductDesc').textContent = currentProduct.desc;
+                document.getElementById('modalProductPrice').textContent = currentProduct.price;
+                
+                // Reset quantity to 1
+                document.getElementById('buyNowQuantity').value = 1;
+                updateBuyNowTotal();
+                
+                // Hide "Add to Cart" button if no-cart is true
+                document.getElementById('addToCartBtn').style.display = noCart ? 'none' : 'block';
+            });
+            
+            // Quantity controls for Buy Now
+            document.getElementById('increaseBuyNow').addEventListener('click', function() {
+                const quantityInput = document.getElementById('buyNowQuantity');
+                let quantity = parseInt(quantityInput.value);
+                quantityInput.value = quantity + 1;
+                updateBuyNowTotal();
+            });
+            
+            document.getElementById('decreaseBuyNow').addEventListener('click', function() {
+                const quantityInput = document.getElementById('buyNowQuantity');
+                let quantity = parseInt(quantityInput.value);
+                if (quantity > 1) {
+                    quantityInput.value = quantity - 1;
+                    updateBuyNowTotal();
+                }
+            });
+            
+            // Add to cart button functionality
+            document.getElementById('addToCartBtn').addEventListener('click', function() {
+                if (currentProduct) {
+                    const existingItem = cart.find(item => item.id === currentProduct.id);
+                    if (existingItem) {
+                        existingItem.quantity += 1;
+                    } else {
+                        cart.push({...currentProduct});
+                    }
+                    
+                    updateCartCount();
+                    updateCartModal();
+                    alert('Produk telah ditambahkan ke keranjang!');
+                    
+                    const modal = bootstrap.Modal.getInstance(productModal);
+                    modal.hide();
+                }
+            });
+            
+            // Buy Now button functionality
+            document.getElementById('buyNowBtn').addEventListener('click', function() {
+                if (currentProduct) {
+                    const quantity = parseInt(document.getElementById('buyNowQuantity').value);
+                    sendWhatsAppMessage(currentProduct, quantity);
+                    const modal = bootstrap.Modal.getInstance(productModal);
+                    modal.hide();
+                }
+            });
+            
+            // Checkout button functionality
+            document.getElementById('checkoutBtn').addEventListener('click', function() {
+                if (cart.length === 0) {
+                    alert('Keranjang Anda kosong!');
+                    return;
+                }
+                
+                const name = document.getElementById('customerName').value;
+                const email = document.getElementById('customerEmail').value;
+                const phone = document.getElementById('customerPhone').value;
+                
+                if (!name || !email || !phone) {
+                    alert('Harap isi semua data dengan lengkap!');
+                    return;
+                }
+                
+                sendWhatsAppMessage(null, 1, true, {
+                    name: name,
+                    email: email,
+                    phone: phone
+                });
+                
+                const modal = bootstrap.Modal.getInstance(document.getElementById('cartModal'));
+                modal.hide();
+            });
+            
+            // Initialize cart
+            updateCartCount();
+            updateCartModal();
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+</body>
+</html>
